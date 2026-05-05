@@ -233,6 +233,12 @@
   background-color: var(--color-surface);
 }
 
+/* Push How It Works further down */
+#how-it-works {
+  padding-top: 15vh;
+  scroll-margin-top: 12vh;
+}
+
 .sectionInner {
   max-width: var(--content-max-width);
   margin: 0 auto;
