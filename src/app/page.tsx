@@ -60,70 +60,40 @@ export default function Home() {
         <div className={styles.trustBar}>
           <div className={styles.trustBarInner}>
             <div className={styles.trustItem}>
-              <div className={styles.trustIconWrap}>
-                <span className={styles.trustIcon}>✓</span>
-              </div>
+              <span className={styles.trustIcon}>✓</span>
               Secure S3 Storage
             </div>
             <div className={styles.trustItem}>
-              <div className={styles.trustIconWrap}>
-                <span className={styles.trustIcon}>✓</span>
-              </div>
+              <span className={styles.trustIcon}>✓</span>
               AI-Powered Analysis
             </div>
             <div className={styles.trustItem}>
-              <div className={styles.trustIconWrap}>
-                <span className={styles.trustIcon}>✓</span>
-              </div>
+              <span className={styles.trustIcon}>✓</span>
               PDF Export Ready
             </div>
             <div className={styles.trustItem}>
-              <div className={styles.trustIconWrap}>
-                <span className={styles.trustIcon}>✓</span>
-              </div>
+              <span className={styles.trustIcon}>✓</span>
               GDPR Compliant
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className={`${styles.section} ${styles.sectionAlt}`} id="features">
-        <div className={styles.sectionInner}>
-          <span className={styles.sectionLabel}>Features</span>
-          <h2 className={styles.sectionTitle}>Everything You Need for Survey Reporting</h2>
-          <p className={styles.sectionSubtitle}>
-            From photo upload to professional PDF export — TerraLens handles the entire workflow.
-          </p>
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}>
-              <div className={styles.featureIconWrap}>
-                <span>📷</span>
-              </div>
-              <h3 className={styles.featureTitle}>Smart Photo Upload</h3>
-              <p className={styles.featureDesc}>
-                Drag-and-drop upload with automatic categorization. Supports JPEG, PNG, WebP, and HEIC formats.
-              </p>
-            </div>
-            <div className={styles.featureCard}>
-              <div className={styles.featureIconWrap}>
-                <span>🏷️</span>
-              </div>
-              <h3 className={styles.featureTitle}>AI Content Generation</h3>
-              <p className={styles.featureDesc}>
-                Claude AI analyzes your photos and field notes to generate professional captions, findings, and recommendations.
-              </p>
-            </div>
-            <div className={styles.featureCard}>
-              <div className={styles.featureIconWrap}>
-                <span>📄</span>
-              </div>
-              <h3 className={styles.featureTitle}>Professional PDF Export</h3>
-              <p className={styles.featureDesc}>
-                Export polished, branded reports as PDF. Includes executive summary, detailed observations, and disclaimer.
-              </p>
-            </div>
-          </div>
+
+
+      {/* CTA Section */}
+      <section className={styles.ctaSection}>
+        <div className={styles.ctaTitle}>Ready to Transform Your Survey Workflow?</div>
+        <p className={styles.ctaSubtitle}>
+          Join surveyors and engineers who are already using TerraLens to save hours on report writing.
+        </p>
+        <div className={styles.ctaActions}>
+          <Link href="/register" className={styles.ctaBtnPrimary}>
+            Start Free Trial
+          </Link>
+          <Link href="/login" className={styles.ctaBtnSecondary}>
+            Sign In
+          </Link>
         </div>
       </section>
 
@@ -162,22 +132,6 @@ export default function Home() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className={styles.ctaSection}>
-        <div className={styles.ctaTitle}>Ready to Transform Your Survey Workflow?</div>
-        <p className={styles.ctaSubtitle}>
-          Join surveyors and engineers who are already using TerraLens to save hours on report writing.
-        </p>
-        <div className={styles.ctaActions}>
-          <Link href="/register" className={styles.ctaBtnPrimary}>
-            Start Free Trial
-          </Link>
-          <Link href="/login" className={styles.ctaBtnSecondary}>
-            Sign In
-          </Link>
         </div>
       </section>
 

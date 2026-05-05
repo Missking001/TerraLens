@@ -214,27 +214,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: clamp(0.875rem, 1.3vw, 1rem);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
   font-weight: var(--font-medium);
-}
-
-.trustIconWrap {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--border-radius);
-  background-color: var(--color-success-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.trustIcon {
-  color: var(--color-success);
-  flex-shrink: 0;
-  font-size: 14px;
-  font-weight: var(--font-bold);
 }
 
 .trustIcon {
@@ -316,7 +298,6 @@
   justify-content: center;
   color: var(--color-primary);
   flex-shrink: 0;
-  border-radius: var(--border-radius);
 }
 
 .featureTitle {
@@ -477,7 +458,6 @@
   align-items: center;
   justify-content: center;
   color: var(--color-primary);
-  border-radius: var(--border-radius);
 }
 
 .mockupContent {

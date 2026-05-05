@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
 import { LogOut, User as UserIcon } from 'lucide-react';
 import styles from './TopNav.module.css';
@@ -16,6 +17,11 @@ export function TopNav({ reportTitle }: TopNavProps) {
     <header className={styles.topnav}>
       <div className={styles.left}>
         <Logo size="sm" />
+        <nav className={styles.nav}>
+          <Link href="/" className={styles.navLink}>Home</Link>
+          <Link href="/features" className={styles.navLink}>Features</Link>
+          <Link href="/work" className={styles.navLink}>Work</Link>
+        </nav>
         {reportTitle && (
           <>
             <div className={styles.divider} />
