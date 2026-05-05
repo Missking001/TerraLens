@@ -1,8 +1,9 @@
 import 'dotenv/config';
-import { postgres } from 'postgres';
-import { db } from './client';
+import postgres from 'postgres';
 import fs from 'fs';
 import path from 'path';
+
+const sql = postgres(process.env.DATABASE_URL!);
 
 async function runMigrations() {
   console.log('Running migrations...');
@@ -11,11 +12,9 @@ async function runMigrations() {
 
   for (const file of files) {
     console.log(`Executing ${file}...`);
-    const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
-    // Split by semicolons if they aren't inside quotes/comments (simple split for now)
-    // Actually, postgres-js can take a full SQL string but it's better to execute parts if needed
+    const sqlContent = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
     try {
-      await db.execute(sql as any);
+      await sql.unsafe(sqlContent);
       console.log(`Successfully executed ${file}`);
     } catch (err) {
       console.error(`Error executing ${file}:`, err);

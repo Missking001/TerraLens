@@ -8,21 +8,23 @@ import { VagueNoteError } from '@/lib/errors';
 import { generationRateLimit } from '@/lib/ratelimit';
 
 export async function POST(
-  req: NextRequest,
-  { params }: { params: { reportId: string } }
+  request: NextRequest,
+  context: { params: Promise<{ reportId: string }> }
 ) {
   const session = await auth();
   if (!session?.user?.id || !session.user.email) {
     return new Response(JSON.stringify({ success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required' } }), { status: 401 });
   }
 
-  // Rate Limiting
-  const { success } = await generationRateLimit.limit(session.user.email);
-  if (!success) {
-    return new Response(JSON.stringify({ success: false, error: { code: 'RATE_LIMITED', message: '10 requests per minute exceeded' } }), { status: 429 });
+  // Rate Limiting — skip in development if no Redis
+  if (generationRateLimit) {
+    const { success } = await generationRateLimit.limit(session.user.email);
+    if (!success) {
+      return new Response(JSON.stringify({ success: false, error: { code: 'RATE_LIMITED', message: '10 requests per hour exceeded' } }), { status: 429 });
+    }
   }
 
-  const { reportId } = params;
+  const { reportId } = await context.params;
 
   // Verify ownership and get context
   const [report] = await db

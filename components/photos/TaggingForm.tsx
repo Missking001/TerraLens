@@ -9,14 +9,12 @@ import { useToast } from '@/components/ui/ToastProvider';
 import styles from './TaggingForm.module.css';
 import type { Photo, CategoryTag } from '@/types';
 
-const TagPhotoSchema = z.object({
-  category: z.enum(['crop_health', 'boundary_marker', 'erosion', 'infrastructure_damage'], {
-    errorMap: () => ({ message: 'Please select a category' }),
-  }),
-  fieldNote: z.string().max(300, 'Note is too long').optional().or(z.literal('')),
+const TaggingSchema = z.object({
+  category: z.enum(['crop_health', 'boundary_marker', 'erosion', 'infrastructure_damage'] as const),
+  fieldNote: z.string().max(300).optional(),
 });
 
-type TagPhotoInput = z.infer<typeof TagPhotoSchema>;
+type TagPhotoInput = z.infer<typeof TaggingSchema>;
 
 interface TaggingFormProps {
   photo: Photo;
@@ -41,7 +39,7 @@ export function TaggingForm({ photo, onSuccess }: TaggingFormProps) {
     watch,
     formState: { errors, isSubmitting },
   } = useForm<TagPhotoInput>({
-    resolver: zodResolver(TagPhotoSchema),
+    resolver: zodResolver(TaggingSchema),
     defaultValues: {
       category: photo.category,
       fieldNote: photo.fieldNote || '',

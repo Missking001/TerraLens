@@ -16,9 +16,7 @@ import type { Client } from '@/types';
 const CreateReportSchema = z.object({
   clientId: z.string().uuid('Please select a client'),
   title: z.string().min(1, 'Report title is required').max(255),
-  template: z.enum(['agriculture', 'construction', 'environmental'], {
-    errorMap: () => ({ message: 'Please select a template' }),
-  }),
+  template: z.enum(['agriculture', 'construction', 'environmental'] as const),
   surveyDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid date format'),
 });
 

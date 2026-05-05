@@ -36,14 +36,18 @@ export function GenerationProgress({ reportId, onComplete }: GenerationProgressP
     
     const eventSource = new EventSource(`/api/reports/${reportId}/generate`, { withCredentials: true });
 
-    eventSource.addEventListener('photo_start', (e) => {
-      const data = JSON.parse(e.data);
-      setProgress(prev => ({ ...prev, current: data.index + 1, total: data.total }));
+    eventSource.addEventListener('photo_start', (e: Event) => {
+      if (e instanceof MessageEvent) {
+        const data = JSON.parse(e.data);
+        setProgress(prev => ({ ...prev, current: data.index + 1, total: data.total }));
+      }
     });
 
-    eventSource.addEventListener('photo_flagged', (e) => {
-      const data = JSON.parse(e.data);
-      setProgress(prev => ({ ...prev, flags: [...prev.flags, data] }));
+    eventSource.addEventListener('photo_flagged', (e: Event) => {
+      if (e instanceof MessageEvent) {
+        const data = JSON.parse(e.data);
+        setProgress(prev => ({ ...prev, flags: [...prev.flags, data] }));
+      }
     });
 
     eventSource.addEventListener('complete', () => {
@@ -52,8 +56,10 @@ export function GenerationProgress({ reportId, onComplete }: GenerationProgressP
       setTimeout(onComplete, 1500);
     });
 
-    eventSource.addEventListener('error', (e) => {
-      const data = JSON.parse(e.data);
+    eventSource.addEventListener('error', (e: Event) => {
+      if (e instanceof MessageEvent) {
+        JSON.parse(e.data);
+      }
       setProgress(prev => ({ ...prev, status: 'error' }));
       eventSource.close();
     });
