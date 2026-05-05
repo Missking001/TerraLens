@@ -8,16 +8,17 @@
   font-weight: 900;
   letter-spacing: -0.03em;
   color: var(--color-primary);
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
 }
 
 .sm .text {
-  font-size: var(--text-xl);
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
 }
 
 .md .text {
-  font-size: var(--text-3xl);
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
 }
 
 .lg .text {
-  font-size: 40px;
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
 }

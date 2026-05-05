@@ -7,7 +7,7 @@ interface LogoProps {
 }
 
 export function Logo({ size = 'md', showText = true, className = '' }: LogoProps) {
-  const iconSize = size === 'sm' ? 18 : size === 'lg' ? 36 : 24;
+  const iconSize = size === 'sm' ? 'clamp(24px, 4vw, 32px)' : size === 'lg' ? 'clamp(32px, 5vw, 48px)' : 'clamp(28px, 3.5vw, 36px)';
 
   return (
     <div className={`${styles.container} ${styles[size]} ${className}`}>
