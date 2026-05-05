@@ -81,7 +81,7 @@ export default function Home() {
 
 
 
-      {/* CTA Section */}
+      {/* CTA Section - now followed by How It Works below */}
       <section className={styles.ctaSection}>
         <div className={styles.ctaTitle}>Ready to Transform Your Survey Workflow?</div>
         <p className={styles.ctaSubtitle}>
