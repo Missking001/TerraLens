@@ -1,0 +1,23 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.text {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.sm .text {
+  font-size: var(--text-xl);
+}
+
+.md .text {
+  font-size: var(--text-3xl);
+}
+
+.lg .text {
+  font-size: 40px;
+}
