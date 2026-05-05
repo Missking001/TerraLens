@@ -60,19 +60,27 @@ export default function Home() {
         <div className={styles.trustBar}>
           <div className={styles.trustBarInner}>
             <div className={styles.trustItem}>
-              <span className={styles.trustIcon}>✓</span>
+              <div className={styles.trustIconWrap}>
+                <span className={styles.trustIcon}>✓</span>
+              </div>
               Secure S3 Storage
             </div>
             <div className={styles.trustItem}>
-              <span className={styles.trustIcon}>✓</span>
+              <div className={styles.trustIconWrap}>
+                <span className={styles.trustIcon}>✓</span>
+              </div>
               AI-Powered Analysis
             </div>
             <div className={styles.trustItem}>
-              <span className={styles.trustIcon}>✓</span>
+              <div className={styles.trustIconWrap}>
+                <span className={styles.trustIcon}>✓</span>
+              </div>
               PDF Export Ready
             </div>
             <div className={styles.trustItem}>
-              <span className={styles.trustIcon}>✓</span>
+              <div className={styles.trustIconWrap}>
+                <span className={styles.trustIcon}>✓</span>
+              </div>
               GDPR Compliant
             </div>
           </div>
