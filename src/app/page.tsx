@@ -97,6 +97,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Spacer to push How It Works further down */}
+      <div style={{ height: '10vh' }} />
+
       {/* How It Works */}
       <section className={styles.section} id="how-it-works">
         <div className={styles.sectionInner}>
