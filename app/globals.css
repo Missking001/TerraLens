@@ -133,9 +133,8 @@ a {
 }
 
 .btn-primary:hover {
-  background-color: hsla(147, 56%, 23%, 0.1);
-  color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-primary-hover, hsl(147, 56%, 18%));
+  border-color: var(--color-primary-hover, hsl(147, 56%, 18%));
 }
 
 .btn-secondary {

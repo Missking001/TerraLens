@@ -31,6 +31,18 @@ export default function LandingPage() {
             <Logo size="md" />
           </Link>
 
+          <div className={styles.navLinks}>
+            <Link href="#hero-heading" className={styles.navLink}>
+              Home
+            </Link>
+            <Link href="#features-heading" className={styles.navLink}>
+              Features
+            </Link>
+            <Link href="#how-heading" className={styles.navLink}>
+              How it works
+            </Link>
+          </div>
+
           <div className={styles.navActions}>
             <Link href="/login" className={styles.navLink}>
               Sign in
@@ -44,6 +56,7 @@ export default function LandingPage() {
 
       <main>
         <div className={styles.sectionOne}>
+          <div className={styles.sectionOneInner} />
           {/* ── HERO ─────────────────────────────────────────── */}
           <section className={styles.hero} aria-labelledby="hero-heading">
             <div className={styles.heroInner}>
@@ -63,15 +76,12 @@ export default function LandingPage() {
                 structured findings, recommendations, and client-ready reports in minutes.
               </p>
 
-              <div className={styles.heroCtas}>
-                <Link href="/register" className="btn btn-primary" style={{ textDecoration: 'none' }}>
-                  Start for free
-                  <ArrowRight size={16} style={{ marginLeft: '6px' }} />
-                </Link>
-                <Link href="/login" className="btn btn-secondary" style={{ textDecoration: 'none' }}>
-                  Sign in
-                </Link>
-              </div>
+               <div className={styles.heroCtas}>
+                 <Link href="/register" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+                   Get started for free
+                   <ArrowRight size={16} style={{ marginLeft: '6px' }} />
+                 </Link>
+               </div>
 
               <p className={styles.heroNote}>No credit card required · Get started for free</p>
             </div>
@@ -79,28 +89,50 @@ export default function LandingPage() {
 
           {/* ── TRUST BAR ────────────────────────────────────── */}
           <div className={styles.trustBar} aria-label="Key platform features">
-            <div className={styles.trustBarInner}>
-              <div className={styles.trustItem}>
-                <Shield size={20} className={styles.trustIcon} aria-hidden="true" />
-                Secure file storage
-              </div>
-              <div className={styles.trustItem}>
-                <Zap size={20} className={styles.trustIcon} aria-hidden="true" />
-                AI in seconds, not hours
-              </div>
-              <div className={styles.trustItem}>
-                <Download size={20} className={styles.trustIcon} aria-hidden="true" />
-                Export-ready PDF reports
-              </div>
-              <div className={styles.trustItem}>
-                <Layers size={20} className={styles.trustIcon} aria-hidden="true" />
-                Agriculture, construction &amp; environmental
+            <div className={styles.trustBarTicker}>
+              <div className={styles.trustBarTrack}>
+                <div className={styles.trustItem}>
+                  <Shield size={20} className={styles.trustIcon} aria-hidden="true" />
+                  Secure file storage
+                </div>
+                <div className={styles.trustItem}>
+                  <Zap size={20} className={styles.trustIcon} aria-hidden="true" />
+                  AI in seconds, not hours
+                </div>
+                <div className={styles.trustItem}>
+                  <Download size={20} className={styles.trustIcon} aria-hidden="true" />
+                  Export-ready PDF reports
+                </div>
+                <div className={styles.trustItem}>
+                  <Layers size={20} className={styles.trustIcon} aria-hidden="true" />
+                  Agriculture, construction &amp; environmental
+                </div>
+                {/* Duplicate for infinite effect */}
+                <div className={styles.trustItem}>
+                  <Shield size={20} className={styles.trustIcon} aria-hidden="true" />
+                  Secure file storage
+                </div>
+                <div className={styles.trustItem}>
+                  <Zap size={20} className={styles.trustIcon} aria-hidden="true" />
+                  AI in seconds, not hours
+                </div>
+                <div className={styles.trustItem}>
+                  <Download size={20} className={styles.trustIcon} aria-hidden="true" />
+                  Export-ready PDF reports
+                </div>
+                <div className={styles.trustItem}>
+                  <Layers size={20} className={styles.trustIcon} aria-hidden="true" />
+                  Agriculture, construction &amp; environmental
+                </div>
               </div>
             </div>
           </div>
-        </div>
+         </div>
 
-        {/* ── FEATURES ─────────────────────────────────────── */}
+         {/* ── SPACER ────────────────────────────────────────── */}
+         <div style={{ height: '4rem' }} />
+
+         {/* ── FEATURES ─────────────────────────────────────── */}
         <section
           className={`${styles.section} ${styles.sectionAlt}`}
           aria-labelledby="features-heading"

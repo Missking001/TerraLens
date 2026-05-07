@@ -53,6 +53,12 @@
   gap: var(--space-3);
 }
 
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .navLink {
   font-size: var(--text-sm);
   font-weight: var(--font-medium);
@@ -75,14 +81,30 @@
 .sectionOne {
   display: flex;
   flex-direction: column;
-  min-height: calc(90vh - var(--topnav-height));
+  min-height: calc(100vh - var(--topnav-height));
   position: relative;
   overflow: hidden;
   background-color: var(--color-background);
+  padding-bottom: 4vh; /* Reduced padding to keep trust bar visible */
 }
 
+/* Drone Watermark Background */
 .sectionOne::before {
   content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('/drone-watermark.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1; /* Increased opacity */
+  filter: grayscale(100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid Pattern Overlay */
+.sectionOneInner {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   background-image: 
@@ -92,7 +114,7 @@
   mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .sectionOne::after {
@@ -106,7 +128,7 @@
   transform: translateX(-50%);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   animation: pulseOrb 10s infinite alternate ease-in-out;
 }
 
@@ -195,19 +217,27 @@
   border-top: 1px solid var(--color-border-light);
   border-bottom: 1px solid var(--color-border-light);
   padding: var(--space-6) var(--space-8);
-  margin-bottom: 8vh;
   position: relative;
   z-index: 1;
 }
 
-.trustBarInner {
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+.trustBarTicker {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.trustBarTrack {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-10);
-  flex-wrap: wrap;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .trustItem {
